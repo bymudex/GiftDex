@@ -18,7 +18,7 @@
 <div id="splash"><div class="sp">🎁</div><b>GiftDex</b></div>
 
 <div class="wrap">
-<div class="top">🎁 <b>GiftDex</b><button class="btn sm" id="inst" style="display:none;margin-inline-start:auto">تثبيت التطبيق</button></div>
+<div class="top"><span class="gi">🎁</span> <b>GiftDex</b><button class="btn sm" id="inst" style="display:none;margin-inline-start:auto">تثبيت التطبيق</button></div>
 
 <section class="panel on" id="p-edit">
 <div class="card">
@@ -48,7 +48,7 @@
 </div>
 <div class="card">
 <h2>صور</h2>
-<input type="file" id="file" accept="image/*" multiple>
+<label class="pick" for="file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/><path d="M17 3v0"/></svg><span>إضافة صور من جهازك</span></label><input type="file" id="file" accept="image/*" multiple hidden>
 <p class="note">لحد 4 صور، بتتصغّر تلقائيًا عشان الموقع يفضل خفيف.</p>
 <div class="thumbs" id="th"></div>
 </div>
@@ -110,10 +110,10 @@
 </div>
 
 <nav id="nav">
-<button data-go="edit" class="on"><span>✍️</span>اكتب</button>
-<button data-go="prev"><span>👀</span>معاينة</button>
-<button data-go="share"><span>📤</span>ابعت</button>
-<button data-go="set"><span>⚙️</span>إعدادات</button>
+<button data-go="edit" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>اكتب</button>
+<button data-go="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>معاينة</button>
+<button data-go="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>ابعت</button>
+<button data-go="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg>إعدادات</button>
 </nav>
 <div class="toast" id="toast"></div>
 
