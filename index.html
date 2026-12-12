@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GiftDex – اكتب هديتك بنفسك</title>
+<meta name="description" content="اكتب هديتك بنفسك وابعتها لواتساب">
+<meta name="theme-color" content="#e8557a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GiftDex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash"><div class="sp">🎁</div><b>GiftDex</b></div>
+
+<div class="wrap">
+<div class="top">🎁 <b>GiftDex</b><button class="btn sm" id="inst" style="display:none;margin-inline-start:auto">تثبيت التطبيق</button></div>
+
+<section class="panel on" id="p-edit">
+<div class="card">
+<h2>الأساسيات</h2>
+<label>المناسبة</label>
+<select data-k="occ"><option>عيد ميلاد</option><option>ذكرى</option><option>حب</option><option>شكر</option><option>نجاح</option><option>عيد</option></select>
+<label>إلى</label><input data-k="to" placeholder="اسم اللي هتهاديه">
+<label>من</label><input data-k="from" placeholder="اسمك">
+<label>عنوان الهدية</label><input data-k="title" placeholder="مثلاً: كل سنة وإنتِ طيبة">
+<label>رسالتك</label><textarea data-k="msg" placeholder="اكتب اللي في قلبك…"></textarea>
+</div>
+<div class="card">
+<h2>أسباب بحبك/بقدرك</h2>
+<div id="rl"></div>
+<button class="btn ghost sm" id="addR">+ سبب</button>
+</div>
+<div class="card">
+<h2>قسائم هدايا</h2>
+<p class="note">مثلاً: قسيمة عشا بره، قسيمة يوم من غير خناق.</p>
+<div id="cl"></div>
+<button class="btn ghost sm" id="addC">+ قسيمة</button>
+</div>
+<div class="card">
+<h2>هدية مفاجأة 🎁</h2>
+<label>عنوان المفاجأة</label><input data-k="st" placeholder="مثلاً: تذكرتين سينما">
+<label>تفاصيلها (تظهر لما يفتحها)</label><textarea data-k="sm" style="min-height:70px"></textarea>
+</div>
+<div class="card">
+<h2>صور</h2>
+<input type="file" id="file" accept="image/*" multiple>
+<p class="note">لحد 4 صور، بتتصغّر تلقائيًا عشان الموقع يفضل خفيف.</p>
+<div class="thumbs" id="th"></div>
+</div>
+<button class="btn" style="width:100%" data-go="prev">معاينة الهدية ←</button>
+</section>
+
+<section class="panel" id="p-prev"><div id="pv"></div>
+<div class="btns"><button class="btn ghost" data-go="edit">تعديل</button><button class="btn" data-go="share">مشاركة</button></div>
+</section>
+
+<section class="panel" id="p-share">
+<div class="card">
+<h2>ابعت الهدية</h2>
+<div class="btns">
+<a class="btn" id="wa" target="_blank" rel="noopener">واتساب 💬</a>
+<button class="btn ghost" id="ns">مشاركة في أي تطبيق</button>
+<button class="btn ghost" id="cl1">نسخ الرابط</button>
+<button class="btn ghost" id="mk">صورة بطاقة 🖼️</button>
+</div>
+<p class="note">الرابط بيحمل النص والأسباب والقسائم والمفاجأة. الصور بتتبعت مع بطاقة الصورة أو كود النسخة الكاملة. لو الرابط ما فتحش الهدية عند الطرف التاني، ابعت البطاقة.</p>
+<img id="cardimg" alt="بطاقة الهدية">
+<div class="btns"><button class="btn ghost" id="shimg" style="display:none">إرسال البطاقة</button><a class="btn ghost" id="dl" download="gift.png" style="display:none">حفظ الصورة</a></div>
+</div>
+<div class="card">
+<h2>كود النسخة الكاملة (بالصور)</h2>
+<p class="note">انسخه وابعته، والطرف التاني يلصقه في الإعدادات.</p>
+<button class="btn ghost" id="cc">نسخ الكود</button>
+</div>
+</section>
+
+<section class="panel" id="p-set">
+<div class="card">
+<h2>الألوان</h2>
+<div class="themes" id="sw"></div>
+<label>الوضع</label>
+<select id="mode"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select>
+<label>حجم الخط</label><input type="range" id="fs" min="14" max="22" step="1">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="an" style="width:auto"> تأثيرات الاحتفال</label>
+</div>
+<div class="card">
+<h2>استيراد هدية</h2>
+<textarea id="imp" placeholder="الصق الكود هنا" style="min-height:70px"></textarea>
+<button class="btn ghost" id="impb" style="margin-top:6px">استيراد</button>
+</div>
+<div class="card">
+<h2>التطبيق</h2>
+<button class="btn ghost" id="inst2" style="display:none">تثبيت على الشاشة الرئيسية</button>
+<p class="note" id="ios">يشتغل بدون إنترنت بعد أول فتح.</p>
+</div>
+<div class="card">
+<h2>مسح الكل</h2>
+<button class="btn ghost" id="rst">مسح كل البيانات</button>
+<p class="note">GiftDex بيحفظ شغلك على جهازك تلقائيًا.</p>
+</div>
+</section>
+
+<section id="p-view"><div id="vw"></div>
+<div class="btns"><button class="btn" id="mine">اعمل هديتك بنفسك 🎁</button></div></section>
+</div>
+
+<nav id="nav">
+<button data-go="edit" class="on"><span>✍️</span>اكتب</button>
+<button data-go="prev"><span>👀</span>معاينة</button>
+<button data-go="share"><span>📤</span>ابعت</button>
+<button data-go="set"><span>⚙️</span>إعدادات</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

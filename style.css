@@ -1,0 +1,80 @@
+:root{--bg:#fff8f6;--fg:#2b2230;--mut:#7a6d80;--card:#ffffff;--bd:#f0dfe3;--a:#e8557a;--a2:#ff9a8b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121b;--fg:#f5eef7;--mut:#b3a5ba;--card:#221a28;--bd:#3a2d42}}
+:root[data-theme="dark"]{--bg:#17121b;--fg:#f5eef7;--mut:#b3a5ba;--card:#221a28;--bd:#3a2d42}
+[data-t="violet"]{--a:#7c5cff;--a2:#c084fc}
+[data-t="teal"]{--a:#0f9d8f;--a2:#5fd4c4}
+[data-t="gold"]{--a:#c98a12;--a2:#f2c25b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 Tahoma,"Segoe UI",Arial,sans-serif;padding:0 14px 96px}
+.wrap{max-width:640px;margin:0 auto;padding-top:14px}
+h2{margin:6px 0 10px;font-size:20px}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;margin-bottom:8px}
+.top b{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{display:none}.panel.on{display:block;animation:in .25s ease-out}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 3px}
+input,textarea,select{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--a);border-color:transparent}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.row input{flex:1}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a),var(--a2));cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+.btn.sm{padding:6px 10px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btns .btn{flex:1 1 140px}
+.x{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:4px 8px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.th{position:relative;width:72px;height:72px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.th .x{position:absolute;top:-8px;inset-inline-start:-8px;background:var(--card);border:1px solid var(--bd);border-radius:50%;width:24px;height:24px;line-height:1;font-size:16px;padding:0}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:6px 2px;cursor:pointer;border-radius:10px}
+nav button.on{color:var(--a);font-weight:700}
+nav span{display:block;font-size:20px;line-height:1.2}
+.gift{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--bd)}
+.hero{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;text-align:center;padding:28px 16px}
+.hero .e{font-size:48px;line-height:1.2}
+.hero h1{margin:6px 0;font-size:26px}
+.hero p{margin:0;opacity:.95}
+.sec{padding:14px 16px;border-top:1px solid var(--bd)}
+.sec h3{margin:0 0 8px;color:var(--a);font-size:17px}
+.msg{white-space:pre-wrap;font-size:17px}
+.ph{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.ph img:only-child{grid-column:1/-1;aspect-ratio:4/3}
+.gift ol{margin:0;padding-inline-start:22px}
+.gift li{margin-bottom:4px}
+.cp{border:2px dashed var(--a);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cp.used{opacity:.45;text-decoration:line-through;border-style:solid}
+.cp small{margin-inline-start:auto;color:var(--mut);text-decoration:none}
+.sur{text-align:center;border-radius:14px;padding:18px 10px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;cursor:pointer;font-weight:700}
+.sur.open{background:var(--bg);color:var(--fg);border:2px solid var(--a);font-weight:400}
+.sur.open h4{margin:0 0 6px;color:var(--a);font-size:20px}
+.from{text-align:center;padding:14px;color:var(--mut)}
+.f{position:fixed;top:-30px;font-size:24px;z-index:9;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+.note{font-size:13px;color:var(--mut);margin:4px 0}
+.themes{display:flex;gap:10px}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--fg)}
+#cardimg{max-width:100%;border-radius:14px;margin-top:8px;display:none}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:14px;z-index:20;display:none}
+body.view nav,body.view .top,body.view .panel:not(#p-view){display:none!important}
+body.view{padding-bottom:30px}
+#p-view{display:none}body.view #p-view{display:block}
+/* ===== animations (transform/opacity only, light) ===== */
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:26px;transition:opacity .35s}
+#splash .sp{font-size:72px;animation:pop .6s ease-out both}
+#splash b{animation:in .5s .25s ease-out both}
+#splash.out{opacity:0;pointer-events:none}
+.gift{animation:in .4s ease-out}
+.hero .e{animation:bob 2.4s ease-in-out infinite}
+.card,.cp,.sur{transition:transform .15s}
+.btn:active,nav button:active,.cp:active,.sur:active{transform:scale(.96)}
+.sur.open{animation:pop .35s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
